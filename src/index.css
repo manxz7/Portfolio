@@ -1,0 +1,72 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+  body {
+    @apply bg-gray-50 text-gray-900 font-sans antialiased dark:bg-ink-950 dark:text-white;
+  }
+  h1, h2, h3 {
+    @apply font-display tracking-tight;
+  }
+  ::selection {
+    @apply bg-accent-400/30;
+  }
+}
+
+@layer components {
+  /* Small mono label above each section title, e.g. "// 02. portfolio" */
+  .eyebrow {
+    @apply font-mono text-xs font-medium uppercase tracking-[0.2em] text-accent-600 dark:text-accent-400;
+  }
+  .card {
+    @apply rounded-2xl border border-gray-200 bg-white shadow-sm
+           dark:border-white/[0.07] dark:bg-ink-900 dark:shadow-none;
+  }
+  .chip {
+    @apply inline-flex items-center rounded-md border border-gray-200 bg-gray-50 px-2.5 py-1 font-mono text-[11px] text-gray-600
+           dark:border-white/10 dark:bg-white/[0.03] dark:text-zinc-400;
+  }
+  .btn-primary {
+    @apply inline-flex items-center gap-2 rounded-xl bg-accent-500 px-6 py-3 text-sm font-semibold text-ink-950
+           shadow-lg shadow-accent-500/20 transition hover:bg-accent-400 hover:shadow-accent-400/30;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center gap-2 rounded-xl border border-gray-300 px-6 py-3 text-sm font-semibold text-gray-700 transition
+           hover:border-gray-900 hover:text-gray-900
+           dark:border-white/15 dark:text-zinc-200 dark:hover:border-accent-400 dark:hover:text-accent-300;
+  }
+}
+
+/* ── BACKGROUND TEXTURES ── */
+.grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(0, 0, 0, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.05) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 40%, transparent 100%);
+}
+.dark .grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+}
+
+/* ── SCROLL REVEAL ── (toggled by useReveal hook) */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+  html { scroll-behavior: auto; }
+}

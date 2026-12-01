@@ -21,7 +21,7 @@
     "title": "Smart Bahasa Isyarat Malaysia Translator",
     "description": "Real-time Malaysian Sign Language translator: webcam hand signs to text & speech using MediaPipe, TensorFlow Lite (MLP + BiLSTM), Flask and React.",
     "category": "Machine Learning · Computer Vision",
-    "type": "mobile",
+    "type": "ai",
     "tags": [
       "Python",
       "TensorFlow",

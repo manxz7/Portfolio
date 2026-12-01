@@ -27,8 +27,14 @@ export default async function handler(req, res) {
         redirect_uri:  `https://${req.headers.host}/api/auth/callback`,
       }),
     })
-    const { access_token } = await tokenRes.json()
-    if (!access_token) return back(res, [clearStateCookie()], 'GitHub login failed')
+    // On failure GitHub returns e.g. { error: "incorrect_client_credentials" } —
+    // show that code (never a secret) so a wrong env var is easy to spot
+    const token = await tokenRes.json().catch(() => ({}))
+    const { access_token } = token
+    if (!access_token) {
+      console.error('GitHub token exchange failed:', token.error, token.error_description)
+      return back(res, [clearStateCookie()], `GitHub login failed (${token.error || `HTTP ${tokenRes.status}`})`)
+    }
 
     const userRes = await fetch('https://api.github.com/user', {
       headers: { Authorization: `Bearer ${access_token}`, 'User-Agent': 'portfolio-admin' },

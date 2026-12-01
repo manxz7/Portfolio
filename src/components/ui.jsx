@@ -71,3 +71,11 @@ export const CloseIcon    = (p) => <svg {...stroke} {...p}><path d="M6 6l12 12M1
 export const SunIcon      = (p) => <svg {...stroke} {...p}><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
 export const MoonIcon     = (p) => <svg {...stroke} {...p}><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg>
 export const MenuIcon     = (p) => <svg {...stroke} {...p}><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+
+// Site logo — shield + terminal prompt. Keep in sync with public/favicon.svg
+export const LogoMark = (p) => (
+  <svg viewBox="13 7 38 50" aria-hidden="true" {...p}>
+    <path d="M32 7 51 14v16c0 12-8 21-19 27C21 51 13 42 13 30V14z" fill="#10b981" />
+    <path d="m23 23 7 7-7 7M33 38h9" fill="none" stroke="#07090d" strokeWidth="4.5" strokeLinecap="round" strokeLinejoin="round" />
+  </svg>
+)

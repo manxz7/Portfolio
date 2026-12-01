@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react'
 import { profile } from '../data/profile'
-import { SunIcon, MoonIcon, MenuIcon, CloseIcon, DownloadIcon } from './ui'
+import { SunIcon, MoonIcon, MenuIcon, CloseIcon, DownloadIcon, LogoMark } from './ui'
 
 const links = [
   { label: 'About',      href: '#about'     },
@@ -45,9 +45,7 @@ function Navbar({ isDark, onToggle }) {
 
         {/* LEFT — Logo */}
         <a href="#about" className="group flex items-center gap-2.5 font-mono text-sm">
-          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-accent-500 font-bold text-ink-950 transition group-hover:rotate-6">
-            H
-          </span>
+          <LogoMark className="h-8 w-auto transition group-hover:-rotate-6" />
           <span className="font-medium text-gray-900 dark:text-white">
             hilman<span className="text-accent-600 dark:text-accent-400">.sec</span>
           </span>

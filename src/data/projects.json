@@ -18,17 +18,22 @@
     "featured": true
   },
   {
-    "title": "CTF Write-up Platform",
-    "description": "A Flutter app for documenting and sharing Capture The Flag challenge write-ups with markdown support.",
-    "category": "Mobile · Flutter",
+    "title": "Smart Bahasa Isyarat Malaysia Translator",
+    "description": "Real-time Malaysian Sign Language translator: webcam hand signs to text & speech using MediaPipe, TensorFlow Lite (MLP + BiLSTM), Flask and React.",
+    "category": "Machine Learning · Computer Vision",
     "type": "mobile",
     "tags": [
-      "Flutter",
-      "Dart",
-      "Firebase"
+      "Python",
+      "TensorFlow",
+      "MediaPipe",
+      "OpenCV",
+      "Flask",
+      "React",
+      "TypeScript",
+      "Supabase"
     ],
-    "image": null,
-    "github": "https://github.com/hilmanxz",
+    "image": "/projects/cover-1600x900.png",
+    "github": "https://github.com/manxz7/Smart_Bahasa_Isyarat_Malaysia_FYP",
     "demo": null,
     "featured": true
   },

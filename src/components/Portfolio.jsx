@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react'
 import { projects }     from '../data/projects'
 import { certificates } from '../data/certificates'
 import { techStack }    from '../data/techstack'
-import { Reveal, SectionHeader, GithubIcon, ExternalIcon, ShieldIcon, PhoneIcon, AwardIcon, CloseIcon } from './ui'
+import { Reveal, SectionHeader, GithubIcon, ExternalIcon, ShieldIcon, PhoneIcon, GlobeIcon, ChipIcon, AwardIcon, CloseIcon } from './ui'
 
 import {
   SiFlutter, SiKotlin, SiAndroid, SiAndroidstudio, SiDart, SiReact, SiFirebase, SiSwift,
@@ -56,23 +56,28 @@ const iconMap = {
 // ─────────────────────────────────────────
 // TAB: PROJECTS
 // ─────────────────────────────────────────
+// project.type → cover look. Add a type here and to the "type" options in src/admin/Admin.jsx
+// (class names are written out in full so Tailwind keeps them in the build)
+const COVER_LOOKS = {
+  security: { Icon: ShieldIcon, ext: 'sh',  bg: 'from-emerald-500/25 via-emerald-500/5 to-transparent', icon: 'text-emerald-500/70' },
+  web:      { Icon: GlobeIcon,  ext: 'web', bg: 'from-violet-500/25 via-indigo-500/5 to-transparent',  icon: 'text-violet-500/70' },
+  mobile:   { Icon: PhoneIcon,  ext: 'app', bg: 'from-cyan-500/25 via-sky-500/5 to-transparent',       icon: 'text-cyan-500/70' },
+  ai:       { Icon: ChipIcon,   ext: 'ai',  bg: 'from-amber-500/25 via-orange-500/5 to-transparent',   icon: 'text-amber-500/70' },
+}
+
 function ProjectCover({ project }) {
   if (project.image) {
     return <img src={project.image} alt={project.title} loading="lazy" className="h-full w-full object-cover transition duration-500 group-hover:scale-105" />
   }
-  // Generated cover when there's no screenshot yet
-  const isSecurity = project.type !== 'mobile'
-  const Icon = isSecurity ? ShieldIcon : PhoneIcon
+  // Generated cover when there's no screenshot yet — look picked by project.type
+  const look = COVER_LOOKS[project.type] || COVER_LOOKS.security
+  const Icon = look.Icon
   return (
-    <div className={`relative flex h-full w-full items-center justify-center overflow-hidden ${
-      isSecurity
-        ? 'bg-gradient-to-br from-emerald-500/25 via-emerald-500/5 to-transparent'
-        : 'bg-gradient-to-br from-cyan-500/25 via-sky-500/5 to-transparent'
-    }`}>
+    <div className={`relative flex h-full w-full items-center justify-center overflow-hidden bg-gradient-to-br ${look.bg}`}>
       <div className="grid-bg absolute inset-0 opacity-70 [mask-image:none]" />
-      <Icon className={`relative h-14 w-14 transition duration-500 group-hover:scale-110 ${isSecurity ? 'text-emerald-500/70' : 'text-cyan-500/70'}`} />
+      <Icon className={`relative h-14 w-14 transition duration-500 group-hover:scale-110 ${look.icon}`} />
       <span className="absolute bottom-3 right-4 font-mono text-[10px] text-gray-400 dark:text-zinc-600">
-        {project.tags[0]?.toLowerCase()}.{isSecurity ? 'sh' : 'app'}
+        {project.tags[0]?.toLowerCase()}.{look.ext}
       </span>
     </div>
   )

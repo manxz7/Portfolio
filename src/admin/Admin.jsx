@@ -13,7 +13,8 @@ import { useEffect, useRef, useState } from 'react'
 
 // ─────────────────────────────────────────
 // Field types:
-//   text, textarea, url, date ("Mar 2026"), checkbox, color, select,
+//   text, textarea, url, date ("Mar 2026"), checkbox, color,
+//   select (options: [value, label] pairs),
 //   tags  (comma separated → array), lines (one per line → array),
 //   file  (upload into public/<folder>/), pairs (tech stack items)
 // ─────────────────────────────────────────
@@ -72,7 +73,7 @@ const SECTIONS = [
       { name: 'title',       label: 'Title', required: true },
       { name: 'description', label: 'Description', type: 'textarea', required: true },
       { name: 'category',    label: 'Category', hint: 'e.g. Cybersecurity · Tools' },
-      { name: 'type',        label: 'Type (cover colour/icon)', type: 'select', options: ['security', 'mobile'] },
+      { name: 'type',        label: 'Type (cover colour/icon)', type: 'select', options: [['security', 'Security'], ['web', 'Web'], ['mobile', 'Mobile'], ['ai', 'AI']], hint: 'Only shows when there is no screenshot' },
       { name: 'tags',        label: 'Tags', type: 'tags' },
       { name: 'image',       label: 'Screenshot', type: 'file', folder: 'projects', accept: 'image/*' },
       { name: 'github',      label: 'GitHub URL', type: 'url' },
@@ -261,7 +262,7 @@ function Field({ field, value, onChange, notify }) {
   else if (type === 'select') {
     input = (
       <select className={inputCls} value={value} onChange={(e) => onChange(e.target.value)}>
-        {field.options.map((o) => <option key={o} value={o}>{o}</option>)}
+        {field.options.map(([v, text]) => <option key={v} value={v}>{text}</option>)}
       </select>
     )
   } else if (type === 'color') {
@@ -341,7 +342,7 @@ function ListEditor({ section, items, save, notify }) {
 
   if (editing !== null) {
     const isNew = editing === -1
-    const blank = Object.fromEntries(section.fields.map((f) => [f.name, f.type === 'select' ? f.options[0] : null]))
+    const blank = Object.fromEntries(section.fields.map((f) => [f.name, f.type === 'select' ? f.options[0][0] : null]))
     return (
       <div>
         <h2 className="mb-4 font-display text-lg font-semibold text-white">{isNew ? `New ${section.label.toLowerCase()} entry` : 'Edit entry'}</h2>

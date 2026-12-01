@@ -1,128 +1,36 @@
 // ============================================
 // ADMIN PLUGIN — dev server only
 // ============================================
-// Gives the /admin page (src/admin/Admin.jsx) a tiny local API so it can
-// read and rewrite the files in src/data/ and save uploads to public/.
+// While `npm run dev` runs, /admin (src/admin/Admin.jsx) talks to this tiny
+// local API, which edits src/data/*.json and saves uploads to public/ on
+// your disk. Nothing is committed — you push the changes yourself.
 //
-// `apply: 'serve'` means this only exists while `npm run dev` is running.
-// The built site on Vercel has no API and no admin page.
+// On the live site, /admin talks to api/admin/* instead, which commits
+// straight to GitHub (see api/_lib/).
 // ============================================
 
 import fs from 'node:fs/promises'
 import path from 'node:path'
-import { pathToFileURL } from 'node:url'
+import { COLLECTIONS, cleanUploadName, publicPath, toJson } from '../api/_lib/content.js'
 
 const ROOT       = path.resolve(import.meta.dirname, '..')
 const DATA_DIR   = path.join(ROOT, 'src', 'data')
 const PUBLIC_DIR = path.join(ROOT, 'public')
-
-// collection name → data file + the exported const inside it
-const COLLECTIONS = {
-  profile:      { file: 'profile.js',      exportName: 'profile' },
-  experience:   { file: 'experience.js',   exportName: 'experience' },
-  education:    { file: 'education.js',    exportName: 'education' },
-  projects:     { file: 'projects.js',     exportName: 'projects' },
-  certificates: { file: 'certificates.js', exportName: 'certificates' },
-  techStack:    { file: 'techstack.js',    exportName: 'techStack' },
-}
-
-const UPLOAD_FOLDERS = ['', 'projects', 'certificates', 'logos']
-const UPLOAD_EXTS    = ['.jpg', '.jpeg', '.png', '.webp', '.gif', '.svg', '.pdf']
-const MAX_UPLOAD     = 15 * 1024 * 1024
-
-// ─────────────────────────────────────────
-// Serialise a value back into JS in the same style as the hand-written files
-// ─────────────────────────────────────────
-const isPrimitive = (v) => v === null || typeof v !== 'object'
-const keyName = (k) => (/^[A-Za-z_$][\w$]*$/.test(k) ? k : JSON.stringify(k))
-const entriesOf = (obj) => Object.entries(obj).filter(([, v]) => v !== undefined)
-
-// Small flat objects stay on one line, e.g. { name: "Git", color: "#F05032" }
-const isSmallFlat = (v) =>
-  !isPrimitive(v) && !Array.isArray(v) && entriesOf(v).length > 0 && entriesOf(v).length <= 3 &&
-  entriesOf(v).every(([, x]) => isPrimitive(x))
-
-// One-line objects, with every column but the last padded to `widths`
-function inlineObject(obj, widths = []) {
-  const parts = entriesOf(obj).map(([k, v], i, all) => {
-    const part = `${keyName(k)}: ${toJs(v)}` + (i < all.length - 1 ? ',' : '')
-    return i < all.length - 1 ? part.padEnd(widths[i] || 0) : part
-  })
-  return `{ ${parts.join(' ')} }`
-}
-
-function toJs(value, indent = '') {
-  if (value === undefined || value === null) return 'null'
-  if (isPrimitive(value)) return JSON.stringify(value)
-
-  const inner = indent + '  '
-
-  if (Array.isArray(value)) {
-    if (value.length === 0) return '[]'
-    if (value.every(isPrimitive)) return `[${value.map((v) => toJs(v)).join(', ')}]`
-
-    // A list of small objects lines its columns up like a table
-    if (value.every(isSmallFlat)) {
-      const widths = []
-      for (const obj of value) {
-        entriesOf(obj).forEach(([k, v], i) => {
-          widths[i] = Math.max(widths[i] || 0, `${keyName(k)}: ${toJs(v)},`.length)
-        })
-      }
-      const lines = value.map((obj) => inlineObject(obj, widths))
-      if (lines.every((l) => l.length + inner.length <= 100)) {
-        return `[\n${lines.map((l) => inner + l + ',').join('\n')}\n${indent}]`
-      }
-    }
-    return `[\n${value.map((v) => inner + toJs(v, inner) + ',').join('\n')}\n${indent}]`
-  }
-
-  const entries = entriesOf(value)
-  if (entries.length === 0) return '{}'
-
-  if (isSmallFlat(value)) {
-    const line = inlineObject(value)
-    if (line.length <= 72) return line
-  }
-
-  const values = entries.map(([, v]) => toJs(v, inner))
-  // Line the values up — unless one of them spans several lines
-  const width = values.some((v) => v.includes('\n')) ? 0 : Math.max(...entries.map(([k]) => keyName(k).length)) + 2
-  const lines = entries.map(([k], i) => `${inner}${(keyName(k) + ':').padEnd(width || keyName(k).length + 2)}${values[i]},`)
-  return `{\n${lines.join('\n')}\n${indent}}`
-}
+const MAX_UPLOAD = 15 * 1024 * 1024
 
 async function readCollection(name) {
-  const { file, exportName } = COLLECTIONS[name]
-  // ?t= busts Node's import cache so we always get what's on disk now
-  const mod = await import(pathToFileURL(path.join(DATA_DIR, file)).href + `?t=${Date.now()}`)
-  return mod[exportName]
+  return JSON.parse(await fs.readFile(path.join(DATA_DIR, COLLECTIONS[name]), 'utf8'))
 }
 
 async function writeCollection(name, data) {
-  const { file, exportName } = COLLECTIONS[name]
-  const filePath = path.join(DATA_DIR, file)
-  const source = await fs.readFile(filePath, 'utf8')
-
-  // Keep the comment block at the top of the file, replace everything after it
-  const marker = `export const ${exportName}`
-  const at = source.indexOf(marker)
-  const header = at >= 0 ? source.slice(0, at) : ''
-
-  await fs.writeFile(filePath, `${header}${marker} = ${toJs(data)}\n`, 'utf8')
+  await fs.writeFile(path.join(DATA_DIR, COLLECTIONS[name]), toJson(data), 'utf8')
 }
 
 async function saveUpload({ folder = '', name, data }) {
-  if (!UPLOAD_FOLDERS.includes(folder)) throw new Error('Folder not allowed')
-
-  const ext = path.extname(name || '').toLowerCase()
-  if (!UPLOAD_EXTS.includes(ext)) throw new Error(`Only ${UPLOAD_EXTS.join(' ')} files`)
+  const { base, ext } = cleanUploadName(folder, name)
 
   const buffer = Buffer.from(data, 'base64')
   if (buffer.length > MAX_UPLOAD) throw new Error('File is larger than 15 MB')
-
-  const base = path.basename(name, path.extname(name))
-    .toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'file'
 
   const dir = path.join(PUBLIC_DIR, folder)
   await fs.mkdir(dir, { recursive: true })
@@ -134,7 +42,7 @@ async function saveUpload({ folder = '', name, data }) {
   }
   await fs.writeFile(path.join(dir, fileName), buffer)
 
-  return '/' + [folder, fileName].filter(Boolean).join('/')
+  return publicPath(folder, fileName)
 }
 
 // ─────────────────────────────────────────
@@ -179,6 +87,11 @@ export default function adminPlugin() {
       server.middlewares.use('/__admin', async (req, res) => {
         try {
           const route = req.url.split('?')[0]
+
+          // Local dev has no login — the admin page asks this first
+          if (req.method === 'GET' && route === '/me') {
+            return send(res, 200, { login: 'local', mode: 'local' })
+          }
 
           if (req.method === 'GET' && route === '/data') {
             const out = {}

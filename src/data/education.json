@@ -1,0 +1,42 @@
+[
+  {
+    "institution": "Universiti Sains Islam Malaysia (USIM)",
+    "degree": "Bachelor Degree of Information Security and Assurance",
+    "achievement": "Second Upper Class Honours",
+    "startDate": "Oct 2022",
+    "endDate": "Oct 2026",
+    "current": false,
+    "logo": "/logos/images.png",
+    "logoColor": "#1a3a8f",
+    "description": "",
+    "tags": [
+      "Cybersecurity",
+      "Mobile Dev",
+      "Networking"
+    ]
+  },
+  {
+    "institution": "Universiti Sains Islam Malaysia (USIM)",
+    "degree": "Foundation in Physical Science And Technology",
+    "achievement": null,
+    "startDate": "Aug 2021",
+    "endDate": "Aug 2021",
+    "current": false,
+    "description": "",
+    "tags": [],
+    "logo": "/logos/images-2.png",
+    "logoColor": null
+  },
+  {
+    "institution": "Maahad Tahfiz Negeri Pahang",
+    "degree": "Science Stream",
+    "achievement": "7A 2B 2C",
+    "startDate": "Jan 2016",
+    "endDate": "March 2021",
+    "current": false,
+    "logo": "/logos/download.png",
+    "logoColor": "#2d2d2d",
+    "description": "",
+    "tags": []
+  }
+]

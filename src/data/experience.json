@@ -1,0 +1,30 @@
+[
+  {
+    "company": "Media Smart Resources Sdn Bhd",
+    "role": "Junior Software Developer",
+    "startDate": "Sept 2026",
+    "endDate": "Present",
+    "current": true,
+    "description": "",
+    "highlights": [
+      "Internal Pentesting & Security: Conducted internal penetration testing using Burp Suite (active and passive scanning) to identify, analyze, and patch application vulnerabilities.",
+      "Performance Testing & Monitoring: Executed load and stress testing using Apache JMeter and configured real-time performance monitoring dashboards with Grafana."
+    ],
+    "logo": "/logos/images-2.jpeg",
+    "logoColor": null
+  },
+  {
+    "company": "Media Smart Resources Sdn Bhd",
+    "role": "Software Developer Intern",
+    "description": "",
+    "highlights": [
+      "Full-Stack & Mobile App Development: Engineered responsive web and mobile applications using Laravel, PHP, React, Flutter, Kotlin, Swift and Python (FastAPI/Flask).",
+      "API & Database Architecture: Designed secure RESTful APIs, optimized database queries (PostgreSQL/MySQL), and managed containerized deployments via Docker"
+    ],
+    "startDate": "Mar 2026",
+    "endDate": "Aug 2026",
+    "current": false,
+    "logo": "/logos/images.jpeg",
+    "logoColor": "#FF6B35"
+  }
+]

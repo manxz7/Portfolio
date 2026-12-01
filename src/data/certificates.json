@@ -1,0 +1,66 @@
+[
+  {
+    "title": "Certified AppSec Pentester (CAPen)",
+    "issuer": "The SecOps Group (Creators of PentestingExams.com)",
+    "date": "Nov 2026",
+    "credentialId": "12159652",
+    "link": "https://candidate.speedexam.net/certificate.aspx?SSTATE=am4131EniU8ntjp4bO5mXRdjKKR3EAtBlEuXht5p950ZxTT7JGpNp-57yQkiZcD8UcpUGlZt4figgUDG7syPNXt8I0R2aW51zDglKJg0n9Y",
+    "image": "/certificates/screenshot-2026-11-30-at-9-50-58-am.png",
+    "skills": [
+      "OWASP Top 10",
+      "Web Application Security",
+      "Burp Suite",
+      "Application Security",
+      "Penetration Testing",
+      "Vulnerability Assessment",
+      "SQL Injection"
+    ]
+  },
+  {
+    "title": "Certified AppSec Practitioner (CAP)",
+    "issuer": "The SecOps Group",
+    "date": "Aug 2026",
+    "credentialId": "11973862",
+    "link": "https://candidate.speedexam.net/certificate.aspx?SSTATE=am4131EniU8ntjp4bO5mXTrSeWEyZ8lQBwSjHR5CebPq5NE/71hu2KYIjMIvUtF3SmzzOWOlkMC26VlIjrwrf7a5rmtbbElTLAgEDBlYyos=",
+    "image": "/certificates/screenshot-2026-11-30-at-9-44-32-am.png",
+    "skills": [
+      "Application Security",
+      "OWASP Top 10",
+      "Web Application Security",
+      "Vulnerability Assessment",
+      "Secure Coding & Input Sanitization"
+    ]
+  },
+  {
+    "title": "Omada Certified Network Administrator Wireless (OCNA Wireless)",
+    "issuer": "TP-Link",
+    "date": "Jul 2026",
+    "credentialId": "TPLK000061807",
+    "link": null,
+    "image": "/certificates/screenshot-2026-11-30-at-9-47-21-am.png",
+    "skills": [
+      "Wireless Networking",
+      "Software Defined Networking",
+      "VLAN Configuration",
+      "Network Administration",
+      "Network Troubleshooting"
+    ]
+  },
+  {
+    "title": "Security+",
+    "issuer": "CompTIA",
+    "date": "Jan 2026",
+    "credentialId": "COMP001022965563",
+    "link": "https://www.credly.com/badges/fae0444f-6d71-4d0a-bb1c-ba94533bc3cf/public_url",
+    "image": "/certificates/screenshot-2026-11-30-at-9-49-04-am.png",
+    "skills": [
+      "Security",
+      "Network Security",
+      "Cybersecurity",
+      "Information Security",
+      "Service Operation",
+      "Security Management",
+      "Data Security"
+    ]
+  }
+]

@@ -3,17 +3,9 @@
 // logo: put the logo in public/logos/ → "/logos/cybertronium.png" (or null)
 // highlights: short bullet points of what you did (optional)
 // ============================================
+// The data itself lives in experience.json — edit it at /admin
+// (npm run dev → localhost:5173/admin, or yoursite/admin when live).
 
-export const experience = [
-  {
-    company:     "Cybertronium",
-    role:        "Penetration Tester Intern",
-    description: "Conducting penetration testing and security assessments on client systems.",
-    highlights:  [],
-    startDate:   "Mar 2026",
-    endDate:     "Present",
-    current:     true,
-    logo:        null,
-    logoColor:   "#FF6B35",
-  },
-]
+import data from './experience.json'
+
+export const experience = data

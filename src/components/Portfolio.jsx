@@ -5,37 +5,52 @@ import { techStack }    from '../data/techstack'
 import { Reveal, SectionHeader, GithubIcon, ExternalIcon, ShieldIcon, PhoneIcon, AwardIcon, CloseIcon } from './ui'
 
 import {
-  SiFlutter, SiKotlin, SiAndroid, SiDart, SiReact, SiFirebase,
-  SiKalilinux, SiLinux, SiPython, SiGnubash, SiWireshark, SiBurpsuite, SiMetasploit, SiOwasp,
-  SiJavascript, SiOpenjdk, SiCplusplus,
+  SiFlutter, SiKotlin, SiAndroid, SiAndroidstudio, SiDart, SiReact, SiFirebase, SiSwift,
+  SiKalilinux, SiLinux, SiUbuntu, SiPython, SiGnubash, SiWireshark, SiBurpsuite, SiMetasploit, SiOwasp,
+  SiJavascript, SiOpenjdk, SiC, SiCplusplus, SiPhp, SiHtml5, SiCss,
+  SiBootstrap, SiLaravel, SiYii, SiFastapi, SiFlask, SiApachetomcat, SiPaddlepaddle,
+  SiGooglegemini, SiTensorflow, SiMediapipe,
+  SiMysql, SiPostgresql, SiMongodb, SiSupabase, SiNginx, SiNvidia,
   SiGit, SiGithub, SiDocker, SiPostman, SiTryhackme, SiHackthebox,
 } from 'react-icons/si'
+import {
+  TbApi, TbPlugConnected, TbShieldLock, TbBrain, TbScanEye, TbScan, TbTags, TbTerminal2,
+  TbCloudUpload, TbRadar2, TbBug, TbFingerprint, TbAtom, TbSword, TbShieldSearch, TbActivity,
+  TbTargetArrow, TbShieldCheck, TbCertificate, TbPlug, TbDatabaseExclamation, TbFileCode,
+  TbCpu, TbServer, TbWorldSearch,
+} from 'react-icons/tb'
 
-// Tech name (from data/techstack.js) → icon component
+// Tech name (from data/techstack.json) → icon component.
+// Brand logos (Si*) where one exists, otherwise a matching glyph (Tb*).
+// A name that isn't listed here shows a 2-letter badge instead.
 const iconMap = {
-  "Flutter":      SiFlutter,
-  "Kotlin":       SiKotlin,
-  "Android":      SiAndroid,
-  "Dart":         SiDart,
-  "React Native": SiReact,
-  "Firebase":     SiFirebase,
-  "Kali Linux":   SiKalilinux,
-  "Linux":        SiLinux,
-  "Python":       SiPython,
-  "Bash":         SiGnubash,
-  "Wireshark":    SiWireshark,
-  "Burp Suite":   SiBurpsuite,
-  "Metasploit":   SiMetasploit,
-  "OWASP":        SiOwasp,
-  "JavaScript":   SiJavascript,
-  "Java":         SiOpenjdk,
-  "C / C++":      SiCplusplus,
-  "Git":          SiGit,
-  "GitHub":       SiGithub,
-  "Docker":       SiDocker,
-  "Postman":      SiPostman,
-  "TryHackMe":    SiTryhackme,
-  "Hack The Box": SiHackthebox,
+  // languages
+  "Dart": SiDart, "Java": SiOpenjdk, "Python": SiPython, "PHP": SiPhp, "C": SiC, "C++": SiCplusplus,
+  "C / C++": SiCplusplus, "HTML": SiHtml5, "CSS": SiCss, "JavaScript": SiJavascript,
+  "Kotlin": SiKotlin, "Swift": SiSwift, "Bash": SiGnubash,
+  // web
+  "React": SiReact, "React Native": SiReact, "Bootstrap": SiBootstrap, "Laravel": SiLaravel, "Yii 2": SiYii, "Yii2": SiYii,
+  "REST API Design": TbApi, "API Integration": TbPlugConnected, "Backend Security": TbShieldLock,
+  // frameworks & tools
+  "Flutter": SiFlutter, "Android": SiAndroid, "Android Studio": SiAndroidstudio, "FastAPI": SiFastapi, "Flask": SiFlask,
+  "JSP": TbFileCode, "Apache Tomcat": SiApachetomcat, "Laragon": TbServer, "Docker": SiDocker, "Docker Compose": SiDocker,
+  "PaddleOCR": SiPaddlepaddle, "LM Studio": TbCpu, "Git": SiGit, "GitHub": SiGithub, "Postman": SiPostman,
+  // AI / ML
+  "Google Gemini AI SDK": SiGooglegemini, "LLMs": TbBrain, "Vision LLMs": TbScanEye, "OCR (PaddleOCR)": TbScan,
+  "Named Entity Recognition (NER)": TbTags, "TensorFlow Lite": SiTensorflow, "MediaPipe": SiMediapipe,
+  // databases
+  "MySQL": SiMysql, "PostgreSQL": SiPostgresql, "MongoDB": SiMongodb, "Supabase": SiSupabase, "Firebase": SiFirebase,
+  // devops
+  "Linux": SiLinux, "Linux OS (Ubuntu)": SiUbuntu, "Linux Server Administration": SiLinux, "SSH/SCP": TbTerminal2,
+  "API Deployment": TbCloudUpload, "Nginx Reverse Proxy": SiNginx, "NVIDIA DGX Server": SiNvidia,
+  // security
+  "Kali Linux": SiKalilinux, "Wireshark": SiWireshark, "Nmap": TbWorldSearch, "Burp Suite": SiBurpsuite,
+  "Metasploit": SiMetasploit, "SQLMap": TbDatabaseExclamation, "Nessus": TbRadar2, "Nuclei": TbAtom, "Katana": TbSword,
+  "Wazuh SIEM": TbShieldSearch, "Wazuh": TbShieldSearch, "Sysmon": TbActivity, "Malware Behavioral Analysis": TbBug,
+  "IoC Extraction": TbFingerprint, "OWASP": SiOwasp, "Netcat": TbPlug, "TryHackMe": SiTryhackme, "Hack The Box": SiHackthebox,
+  // frameworks & compliance
+  "MITRE ATT&CK Framework": TbTargetArrow, "NIST Cybersecurity Framework (NIST CSF)": TbShieldCheck,
+  "ISO/IEC 27001:2022 (ISMS & Monitoring Controls)": TbCertificate,
 }
 
 // ─────────────────────────────────────────

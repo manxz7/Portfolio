@@ -1,10 +1,12 @@
 import { useEffect, useRef, useState } from 'react'
 
 // ============================================
-// ADMIN — localhost:5173/admin  (only while `npm run dev` is running)
+// ADMIN — /admin
 // ============================================
-// Edits the files in src/data/ through admin/vite-plugin-admin.js.
-// Not included in the production build, so it never goes live.
+// Local (`npm run dev`): edits src/data/*.json on your disk through
+//   admin/vite-plugin-admin.js. No login. Push the changes yourself.
+// Live site: sign in with GitHub; every save is committed to the repo
+//   through api/admin/*, and Vercel redeploys the site (~1 minute).
 //
 // To add a new field to a form, add it to the matching `fields` list below.
 // ============================================
@@ -102,20 +104,29 @@ const SECTIONS = [
 ]
 
 // ─────────────────────────────────────────
-// API — talks to admin/vite-plugin-admin.js
+// API — admin/vite-plugin-admin.js locally, api/ on the live site
 // ─────────────────────────────────────────
+const LOCAL      = import.meta.env.DEV
+const API        = LOCAL ? '/__admin' : '/api/admin'
+const ME_URL     = LOCAL ? '/__admin/me' : '/api/auth/me'
+const MAX_UPLOAD = LOCAL ? 15 * 1024 * 1024 : 3 * 1024 * 1024 // live: Vercel body limit
+
 async function post(route, body) {
-  const res = await fetch(`/__admin/${route}`, {
+  const res = await fetch(`${API}/${route}`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(body),
   })
-  const json = await res.json()
-  if (!res.ok) throw new Error(json.error || 'Request failed')
+  const json = await res.json().catch(() => ({}))
+  if (res.status === 401) throw new Error('Session expired — reload the page and sign in again')
+  if (!res.ok) throw new Error(json.error || `Request failed (HTTP ${res.status})`)
   return json
 }
 
 function uploadFile(file, folder) {
+  if (file.size > MAX_UPLOAD) {
+    return Promise.reject(new Error(`File is larger than ${MAX_UPLOAD / 1024 / 1024} MB — compress it first`))
+  }
   return new Promise((resolve, reject) => {
     const reader = new FileReader()
     reader.onload = () => {
@@ -168,7 +179,13 @@ const inputCls = 'w-full rounded-lg border border-white/10 bg-ink-950 px-3 py-2 
 function FileField({ field, value, onChange, notify }) {
   const inputRef = useRef(null)
   const [busy, setBusy] = useState(false)
+  // On the live site a fresh upload isn't served until the redeploy finishes,
+  // so preview it from the file you picked instead
+  const [preview, setPreview] = useState(null)
   const isImage = value && /\.(jpe?g|png|webp|gif|svg)$/i.test(value)
+  const src = preview?.path === value ? preview.url : value
+
+  useEffect(() => () => preview && URL.revokeObjectURL(preview.url), [preview])
 
   async function handle(e) {
     const file = e.target.files[0]
@@ -176,7 +193,9 @@ function FileField({ field, value, onChange, notify }) {
     if (!file) return
     setBusy(true)
     try {
-      onChange(await uploadFile(file, field.folder))
+      const path = await uploadFile(file, field.folder)
+      setPreview({ path, url: URL.createObjectURL(file) })
+      onChange(path)
       notify(`Uploaded ${file.name}`)
     } catch (err) {
       notify(err.message, true)
@@ -188,7 +207,7 @@ function FileField({ field, value, onChange, notify }) {
   return (
     <div className="flex items-start gap-3">
       <div className="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-white/10 bg-ink-950 text-[10px] text-zinc-600">
-        {isImage ? <img src={value} alt="" className="h-full w-full object-cover" /> : value ? 'FILE' : 'NONE'}
+        {isImage ? <img src={src} alt="" className="h-full w-full object-cover" /> : value ? 'FILE' : 'NONE'}
       </div>
       <div className="flex-1 space-y-2">
         <input className={inputCls} value={value} onChange={(e) => onChange(e.target.value)} placeholder={`/${field.folder ? field.folder + '/' : ''}file.png`} />
@@ -389,7 +408,23 @@ function ListEditor({ section, items, save, notify }) {
 // ─────────────────────────────────────────
 // Page
 // ─────────────────────────────────────────
+function SignIn() {
+  const error = new URLSearchParams(window.location.search).get('error')
+  return (
+    <div className="flex min-h-screen items-center justify-center bg-ink-950 px-4 text-white">
+      <div className="card w-full max-w-sm p-8 text-center">
+        <p className="font-mono text-sm"><span className="text-accent-400">~/</span>admin</p>
+        <p className="mt-3 text-sm text-zinc-400">Sign in to edit the portfolio.</p>
+        {error && <p className="mt-4 rounded-lg bg-red-500/10 px-3 py-2 text-sm text-red-400">{error}</p>}
+        <a href="/api/auth/login" className="btn-primary mt-6 w-full justify-center py-2.5">Sign in with GitHub</a>
+      </div>
+    </div>
+  )
+}
+
 export default function Admin() {
+  // undefined = checking, null = signed out, { login, mode } = signed in
+  const [user, setUser] = useState(undefined)
   const [data, setData] = useState(null)
   const [loadError, setLoadError] = useState(null)
   const [tab, setTab] = useState('experience')
@@ -398,10 +433,26 @@ export default function Admin() {
   useEffect(() => {
     document.documentElement.classList.add('dark')
     document.title = 'Admin — Portfolio'
-    fetch('/__admin/data')
-      .then((r) => (r.ok ? r.json() : Promise.reject(new Error(`HTTP ${r.status}`))))
-      .then(setData, (err) => setLoadError(err.message))
+    fetch(ME_URL)
+      .then((r) => (r.ok ? r.json() : null))
+      .catch(() => null)
+      .then((me) => {
+        setUser(me)
+        if (!me) return
+        // Drop ?error= etc. from the address bar once signed in
+        window.history.replaceState(null, '', '/admin')
+        return fetch(`${API}/data`)
+          .then(async (r) => (r.ok ? r.json() : Promise.reject(new Error((await r.json().catch(() => ({}))).error || `HTTP ${r.status}`))))
+          .then(setData)
+      })
+      .catch((err) => setLoadError(err.message))
   }, [])
+
+  async function logout() {
+    await fetch('/api/auth/logout', { method: 'POST' })
+    setUser(null)
+    setData(null)
+  }
 
   useEffect(() => {
     if (!toast) return
@@ -415,7 +466,7 @@ export default function Admin() {
     try {
       await post('save', { collection: key, data: value })
       setData((d) => ({ ...d, [key]: value }))
-      notify('Saved ✓')
+      notify(LOCAL ? 'Saved ✓' : 'Saved ✓ — live on the site in about a minute')
       return true
     } catch (err) {
       notify(`Save failed: ${err.message}`, true)
@@ -425,12 +476,19 @@ export default function Admin() {
 
   const section = SECTIONS.find((s) => s.key === tab)
 
+  if (user === undefined) return <div className="min-h-screen bg-ink-950" />
+  if (user === null) return <SignIn />
+
   return (
     <div className="min-h-screen bg-ink-950 text-white">
       <header className="sticky top-0 z-10 border-b border-white/5 bg-ink-950/90 backdrop-blur">
         <div className="mx-auto flex max-w-5xl items-center justify-between px-4 py-4">
           <p className="font-mono text-sm"><span className="text-accent-400">~/</span>admin</p>
-          <a href="/" target="_blank" rel="noreferrer" className="text-sm text-zinc-400 hover:text-accent-400">View site ↗</a>
+          <div className="flex items-center gap-4 text-sm">
+            <span className="hidden font-mono text-xs text-zinc-500 sm:inline">{LOCAL ? 'local files' : `@${user.login} → GitHub`}</span>
+            <a href="/" target="_blank" rel="noreferrer" className="text-zinc-400 hover:text-accent-400">View site ↗</a>
+            {!LOCAL && <button onClick={logout} className="text-zinc-400 hover:text-red-400">Sign out</button>}
+          </div>
         </div>
       </header>
 
@@ -451,7 +509,7 @@ export default function Admin() {
         </nav>
 
         <main className="min-w-0 flex-1">
-          {loadError && <p className="card p-6 text-sm text-red-400">Could not load data ({loadError}). Is <code>npm run dev</code> running?</p>}
+          {loadError && <p className="card p-6 text-sm text-red-400">Could not load data: {loadError}</p>}
           {!data && !loadError && <p className="text-sm text-zinc-500">Loading…</p>}
           {data && (section.single ? (
             <ItemForm key={tab} section={section} item={data[tab]} notify={notify} onSave={(v) => save(tab, v)} />

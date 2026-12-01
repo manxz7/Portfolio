@@ -5,9 +5,9 @@ import App from './App.jsx'
 
 const root = createRoot(document.getElementById('root'))
 
-// /admin only exists in `npm run dev` — import.meta.env.DEV is false in the
-// production build, so the admin code is left out of the bundle entirely.
-if (import.meta.env.DEV && window.location.pathname.startsWith('/admin')) {
+// /admin is loaded as a separate chunk, so visitors never download it.
+// Locally it edits files on disk; live it needs a GitHub sign-in (see api/).
+if (window.location.pathname.startsWith('/admin')) {
   import('./admin/Admin.jsx').then(({ default: Admin }) => {
     root.render(<StrictMode><Admin /></StrictMode>)
   })

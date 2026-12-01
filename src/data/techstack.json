@@ -1,0 +1,326 @@
+[
+  {
+    "category": "Programming Languages",
+    "items": [
+      {
+        "name": "Dart",
+        "color": "#0175C2"
+      },
+      {
+        "name": "Java",
+        "color": "#ED8B00"
+      },
+      {
+        "name": "Python",
+        "color": "#3776AB"
+      },
+      {
+        "name": "PHP",
+        "color": "#777BB4"
+      },
+      {
+        "name": "C",
+        "color": "#A8B9CC"
+      },
+      {
+        "name": "C++",
+        "color": "#00599C"
+      },
+      {
+        "name": "HTML",
+        "color": "#E34F26"
+      },
+      {
+        "name": "CSS",
+        "color": "#1572B6"
+      },
+      {
+        "name": "JavaScript",
+        "color": "#F7DF1E"
+      },
+      {
+        "name": "Kotlin",
+        "color": "#7F52FF"
+      },
+      {
+        "name": "Swift",
+        "color": "#F05138"
+      },
+      {
+        "name": "Bash",
+        "color": "#4EAA25"
+      }
+    ]
+  },
+  {
+    "category": "Web Development",
+    "items": [
+      {
+        "name": "React",
+        "color": "#61DAFB"
+      },
+      {
+        "name": "Bootstrap",
+        "color": "#7952B3"
+      },
+      {
+        "name": "Laravel",
+        "color": "#FF2D20"
+      },
+      {
+        "name": "Yii 2",
+        "color": "#40B3D8"
+      },
+      {
+        "name": "REST API Design",
+        "color": "#10b981"
+      },
+      {
+        "name": "API Integration",
+        "color": "#10b981"
+      },
+      {
+        "name": "Backend Security",
+        "color": "#10b981"
+      }
+    ]
+  },
+  {
+    "category": "Frameworks & Tools",
+    "items": [
+      {
+        "name": "Flutter",
+        "color": "#54C5F8"
+      },
+      {
+        "name": "Android Studio",
+        "color": "#3DDC84"
+      },
+      {
+        "name": "FastAPI",
+        "color": "#009688"
+      },
+      {
+        "name": "Flask",
+        "color": "#A1A1AA"
+      },
+      {
+        "name": "JSP",
+        "color": "#ED8B00"
+      },
+      {
+        "name": "Apache Tomcat",
+        "color": "#F8DC75"
+      },
+      {
+        "name": "Laragon",
+        "color": "#0E83CD"
+      },
+      {
+        "name": "Docker",
+        "color": "#2496ED"
+      },
+      {
+        "name": "Docker Compose",
+        "color": "#2496ED"
+      },
+      {
+        "name": "PaddleOCR",
+        "color": "#2932E1"
+      },
+      {
+        "name": "LM Studio",
+        "color": "#A78BFA"
+      },
+      {
+        "name": "Git",
+        "color": "#F05032"
+      },
+      {
+        "name": "GitHub",
+        "color": "#A1A1AA"
+      },
+      {
+        "name": "Postman",
+        "color": "#FF6C37"
+      }
+    ]
+  },
+  {
+    "category": "AI, ML & Automation",
+    "items": [
+      {
+        "name": "Google Gemini AI SDK",
+        "color": "#8E75B2"
+      },
+      {
+        "name": "LLMs",
+        "color": "#10b981"
+      },
+      {
+        "name": "Vision LLMs",
+        "color": "#22D3EE"
+      },
+      {
+        "name": "OCR (PaddleOCR)",
+        "color": "#2932E1"
+      },
+      {
+        "name": "Named Entity Recognition (NER)",
+        "color": "#F59E0B"
+      },
+      {
+        "name": "TensorFlow Lite",
+        "color": "#FF6F00"
+      },
+      {
+        "name": "MediaPipe",
+        "color": "#0097A7"
+      }
+    ]
+  },
+  {
+    "category": "Databases",
+    "items": [
+      {
+        "name": "MySQL",
+        "color": "#4479A1"
+      },
+      {
+        "name": "PostgreSQL",
+        "color": "#4169E1"
+      },
+      {
+        "name": "MongoDB",
+        "color": "#47A248"
+      },
+      {
+        "name": "Supabase",
+        "color": "#3FCF8E"
+      },
+      {
+        "name": "Firebase",
+        "color": "#FFCA28"
+      }
+    ]
+  },
+  {
+    "category": "DevOps & Infrastructure",
+    "items": [
+      {
+        "name": "Linux OS (Ubuntu)",
+        "color": "#E95420"
+      },
+      {
+        "name": "Linux Server Administration",
+        "color": "#FCC624"
+      },
+      {
+        "name": "SSH/SCP",
+        "color": "#A1A1AA"
+      },
+      {
+        "name": "API Deployment",
+        "color": "#10b981"
+      },
+      {
+        "name": "Nginx Reverse Proxy",
+        "color": "#009639"
+      },
+      {
+        "name": "NVIDIA DGX Server",
+        "color": "#76B900"
+      }
+    ]
+  },
+  {
+    "category": "Cybersecurity, VAPT & Threat Analysis",
+    "items": [
+      {
+        "name": "Kali Linux",
+        "color": "#557C94"
+      },
+      {
+        "name": "Wireshark",
+        "color": "#1679A7"
+      },
+      {
+        "name": "Nmap",
+        "color": "#4682B4"
+      },
+      {
+        "name": "Burp Suite",
+        "color": "#FF6633"
+      },
+      {
+        "name": "Metasploit",
+        "color": "#2596CD"
+      },
+      {
+        "name": "SQLMap",
+        "color": "#EF4444"
+      },
+      {
+        "name": "Nessus",
+        "color": "#00C176"
+      },
+      {
+        "name": "Nuclei",
+        "color": "#A855F7"
+      },
+      {
+        "name": "Katana",
+        "color": "#F43F5E"
+      },
+      {
+        "name": "Wazuh SIEM",
+        "color": "#3595F9"
+      },
+      {
+        "name": "Sysmon",
+        "color": "#0078D4"
+      },
+      {
+        "name": "Malware Behavioral Analysis",
+        "color": "#EF4444"
+      },
+      {
+        "name": "IoC Extraction",
+        "color": "#F59E0B"
+      },
+      {
+        "name": "OWASP",
+        "color": "#9CA3AF"
+      },
+      {
+        "name": "Netcat",
+        "color": "#10b981"
+      },
+      {
+        "name": "TryHackMe",
+        "color": "#C11111"
+      },
+      {
+        "name": "Hack The Box",
+        "color": "#9FEF00"
+      }
+    ]
+  },
+  {
+    "category": "Security Frameworks & Compliance",
+    "items": [
+      {
+        "name": "MITRE ATT&CK Framework",
+        "color": "#ED1C24"
+      },
+      {
+        "name": "NIST Cybersecurity Framework (NIST CSF)",
+        "color": "#3B82F6"
+      },
+      {
+        "name": "ISO/IEC 27001:2022 (ISMS & Monitoring Controls)",
+        "color": "#10b981"
+      }
+    ]
+  }
+]

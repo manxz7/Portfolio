@@ -19,8 +19,8 @@ export default defineConfig([
     },
   },
   {
-    // Runs in Node (inside the Vite dev server), not the browser
-    files: ['admin/**/*.js', 'vite.config.js'],
+    // Runs in Node (Vite dev server / Vercel functions), not the browser
+    files: ['admin/**/*.js', 'api/**/*.js', 'vite.config.js'],
     languageOptions: { globals: globals.node },
   },
 ])

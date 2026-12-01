@@ -3,8 +3,37 @@ import { experience } from '../data/experience'
 import { Reveal, SectionHeader } from './ui'
 import { duration } from '../lib/duration'
 
+// Lines typed as "- point" in a description are shown as bullets too
+function splitDescription(description = '') {
+  const lines = description.split('\n').map((l) => l.trim()).filter(Boolean)
+  const text = [], bullets = []
+  for (const line of lines) {
+    if (/^[-•*]\s+/.test(line)) bullets.push(line.replace(/^[-•*]\s+/, ''))
+    else if (bullets.length) bullets[bullets.length - 1] += ' ' + line // wrapped line of the last point
+    else text.push(line)
+  }
+  return { text: text.join(' '), bullets }
+}
+
+// "Label: details" → bold label, normal details
+function Bullet({ children }) {
+  const at = children.indexOf(': ')
+  const hasLabel = at > 0 && at < 60
+  return (
+    <li className="flex gap-3">
+      <span className="mt-[0.55em] h-1.5 w-1.5 shrink-0 rounded-full bg-accent-500" />
+      <span>
+        {hasLabel && <span className="font-medium text-gray-800 dark:text-zinc-200">{children.slice(0, at)}: </span>}
+        {hasLabel ? children.slice(at + 2) : children}
+      </span>
+    </li>
+  )
+}
+
 // Reusable row — used for both Experience and Education items
 function TimelineItem({ logo, logoColor, title, current, subtitle, achievement, description, highlights, tags, start, end, delay }) {
+  const desc = splitDescription(description || '')
+  const points = [...desc.bullets, ...(highlights || [])]
   return (
     <Reveal delay={delay} className="relative pb-8 pl-14 last:pb-0">
       {/* LOGO — sits on the vertical line */}
@@ -36,13 +65,11 @@ function TimelineItem({ logo, logoColor, title, current, subtitle, achievement, 
           )}
         </div>
 
-        {description && <p className="mt-3 text-sm leading-relaxed text-gray-500 dark:text-zinc-400">{description}</p>}
+        {desc.text && <p className="mt-3 text-sm leading-relaxed text-gray-500 dark:text-zinc-400">{desc.text}</p>}
 
-        {highlights?.length > 0 && (
-          <ul className="mt-3 space-y-1.5 text-sm text-gray-500 dark:text-zinc-400">
-            {highlights.map((h) => (
-              <li key={h} className="flex gap-2"><span className="text-accent-500">▹</span>{h}</li>
-            ))}
+        {points.length > 0 && (
+          <ul className="mt-3 space-y-2 text-sm leading-relaxed text-gray-500 dark:text-zinc-400">
+            {points.map((h, i) => <Bullet key={i}>{h}</Bullet>)}
           </ul>
         )}
 
@@ -96,7 +123,7 @@ function Education() {
           <Timeline heading="Education & Training">
             {education.map((item, i) => (
               <TimelineItem
-                key={item.institution}
+                key={item.institution + item.degree}
                 delay={i * 80}
                 logo={item.logo}
                 logoColor={item.logoColor}

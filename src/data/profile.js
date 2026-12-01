@@ -7,17 +7,9 @@
 //
 // Easier: run `npm run dev` and edit everything at localhost:5173/admin
 // ============================================
+// The data itself lives in profile.json — edit it at /admin
+// (npm run dev → localhost:5173/admin, or yoursite/admin when live).
 
-export const profile = {
-  name:         "Mohamad Hilman",
-  role:         "Cybersecurity & Mobile Developer",
-  tagline:      "Securing the digital world, one line at a time.",
-  bio:          "Information Security student at USIM and penetration tester intern. I break things to make them safer — and build secure mobile apps along the way.",
-  availability: "Open to cybersecurity & mobile roles",
-  photo:        "/profile.jpg",
-  resume:       null,
-  github:       "https://github.com/hilmanxz",
-  linkedin:     "https://linkedin.com/in/hilmanxz",
-  email:        "mohamadhilman1620@gmail.com",
-  location:     "Kuala Lumpur, Malaysia",
-}
+import data from './profile.json'
+
+export const profile = data

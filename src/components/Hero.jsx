@@ -4,10 +4,10 @@ import { projects }     from '../data/projects'
 import { certificates } from '../data/certificates'
 import { experience }   from '../data/experience'
 import { education }    from '../data/education'
-import { GithubIcon, LinkedinIcon, MailIcon, ArrowIcon, PinIcon, ShieldIcon, AwardIcon } from './ui'
+import { GithubIcon, LinkedinIcon, MailIcon, ArrowIcon, PinIcon } from './ui'
 
 // Words cycled in the terminal line under the title
-const ROLES = ['penetration tester', 'mobile developer', 'CTF player', 'security researcher']
+const ROLES = ['cybersecurity enthusiast', 'software developer', 'penetration tester', 'threat hunter']
 
 function useTypewriter(words) {
   const [text, setText] = useState('')
@@ -33,8 +33,6 @@ function useTypewriter(words) {
 
 function Hero() {
   const typed   = useTypewriter(ROLES)
-  const current = experience.find(e => e.current)
-  const honours = education.find(e => e.achievement)
 
   const stats = [
     { value: projects.length,     label: 'Projects'     },
@@ -113,36 +111,8 @@ function Hero() {
                 {profile.name.charAt(0)}
               </div>
             )}
-            <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-ink-950/70 to-transparent" />
-            <div className="absolute bottom-4 left-4 right-4 font-mono text-xs text-white/90">
-              <p className="font-display text-lg font-semibold text-white">{profile.name}</p>
-              <p className="text-white/70">{profile.role}</p>
-            </div>
           </div>
 
-          {/* Floating badges */}
-          {current && (
-            <div className="card absolute -left-10 top-[30%] hidden animate-float items-center gap-3 px-4 py-3 sm:flex dark:bg-ink-850/90 dark:backdrop-blur">
-              <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-accent-500/15 text-accent-600 dark:text-accent-400">
-                <ShieldIcon className="h-5 w-5" />
-              </span>
-              <div className="text-xs">
-                <p className="font-semibold text-gray-900 dark:text-white">{current.role}</p>
-                <p className="text-gray-500 dark:text-zinc-400">@ {current.company}</p>
-              </div>
-            </div>
-          )}
-          {honours && (
-            <div className="card absolute -right-6 bottom-[26%] hidden items-center gap-3 px-4 py-3 sm:flex dark:bg-ink-850/90 dark:backdrop-blur" style={{ animation: 'float 6s ease-in-out 1.5s infinite' }}>
-              <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-amber-400/15 text-amber-500">
-                <AwardIcon className="h-5 w-5" />
-              </span>
-              <div className="text-xs">
-                <p className="font-semibold text-gray-900 dark:text-white">{honours.achievement}</p>
-                <p className="max-w-[150px] truncate text-gray-500 dark:text-zinc-400">{honours.institution.replace(/\s*\(.*\)/, '')}</p>
-              </div>
-            </div>
-          )}
         </div>
       </div>
 

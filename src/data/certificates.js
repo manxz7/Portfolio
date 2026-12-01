@@ -11,42 +11,9 @@
 // Order here = order on the website (put the newest/best first).
 // Fields you don't have can be null or removed.
 // ============================================
+// The data itself lives in certificates.json — edit it at /admin
+// (npm run dev → localhost:5173/admin, or yoursite/admin when live).
 
-export const certificates = [
-  {
-    title:        "Google Cybersecurity Certificate",
-    issuer:       "Google / Coursera",
-    date:         "2025",
-    credentialId: null,
-    link:         null,
-    image:        null,
-    skills:       ["SIEM", "Linux", "Python", "Incident Response"],
-  },
-  {
-    title:        "Python for Cybersecurity",
-    issuer:       "Coursera",
-    date:         "2025",
-    credentialId: null,
-    link:         null,
-    image:        null,
-    skills:       ["Python", "Automation"],
-  },
-  {
-    title:        "Android Development with Kotlin",
-    issuer:       "JetBrains Academy",
-    date:         "2024",
-    credentialId: null,
-    link:         null,
-    image:        null,
-    skills:       ["Kotlin", "Android"],
-  },
-  {
-    title:        "Flutter & Dart — Complete Guide",
-    issuer:       "Udemy",
-    date:         "2024",
-    credentialId: null,
-    link:         null,
-    image:        null,
-    skills:       ["Flutter", "Dart"],
-  },
-]
+import data from './certificates.json'
+
+export const certificates = data

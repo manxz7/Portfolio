@@ -38,18 +38,23 @@
     "featured": true
   },
   {
-    "title": "Secure Chat App",
-    "description": "End-to-end encrypted Android messaging app using AES-256 to explore secure communication protocols.",
-    "category": "Mobile · Android",
-    "type": "mobile",
+    "title": "SpoofSentry — DNS Spoofing & MITM Detection System",
+    "description": "Real-time network intrusion detection tool that identifies DNS spoofing, ARP poisoning, ICMP redirect (MITM) attacks and TCP SYN scans through deep packet inspection with Scapy. Integrated instant Telegram alerts for faster incident response. Validated live in a VMware lab against bettercap and nmap.",
+    "category": "Cybersecurity · Network Security",
+    "type": "security",
     "tags": [
-      "Kotlin",
-      "Android",
-      "AES-256"
+      "Python",
+      "Scapy",
+      "NIDS",
+      "Network Security",
+      "MITM",
+      "Wireshark",
+      "Telegram"
     ],
-    "image": null,
-    "github": "https://github.com/hilmanxz",
-    "demo": null
+    "image": "/projects/cover-1600x900-2.png",
+    "github": "https://github.com/manxz7/Spoofsentry",
+    "demo": null,
+    "featured": false
   },
   {
     "title": "Phishing Detection Extension",

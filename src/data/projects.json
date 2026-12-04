@@ -83,19 +83,5 @@
     "image": null,
     "github": "https://github.com/hilmanxz",
     "demo": null
-  },
-  {
-    "title": "Expense Tracker App",
-    "description": "Cross-platform app for tracking personal expenses with charts, category filters, and local persistence.",
-    "category": "Mobile · Flutter",
-    "type": "mobile",
-    "tags": [
-      "Flutter",
-      "SQLite",
-      "Charts"
-    ],
-    "image": null,
-    "github": "https://github.com/hilmanxz",
-    "demo": null
   }
 ]

@@ -57,17 +57,21 @@
     "featured": false
   },
   {
-    "title": "Phishing Detection Extension",
-    "description": "Browser extension that analyzes URLs and page content in real time to detect phishing attempts.",
-    "category": "Cybersecurity · Web",
+    "title": "BastionSOC",
+    "description": "A three-layer blue-team SOC homelab, a ModSecurity WAF blocks web attacks, Fail2Ban auto-bans attackers, and a Wazuh SIEM detects them with custom rules mapped to MITRE ATT&CK.",
+    "category": "Cybersecurity · Blue Team",
     "type": "security",
     "tags": [
-      "JavaScript",
-      "Browser Extension",
-      "API"
+      "Wazuh",
+      "SIEM",
+      "ModSecurity",
+      "Fail2Ban",
+      "Docker",
+      "MITRE ATT&CK"
     ],
-    "image": null,
-    "github": "https://github.com/hilmanxz",
-    "demo": null
+    "image": "/projects/cover.png",
+    "github": "https://github.com/manxz7/bastion-soc",
+    "demo": null,
+    "featured": false
   }
 ]

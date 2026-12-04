@@ -69,19 +69,5 @@
     "image": null,
     "github": "https://github.com/hilmanxz",
     "demo": null
-  },
-  {
-    "title": "Password Strength Analyzer",
-    "description": "CLI tool that rates passwords against common attack patterns, dictionary attacks, and entropy.",
-    "category": "Cybersecurity · CLI",
-    "type": "security",
-    "tags": [
-      "Python",
-      "Cryptography",
-      "CLI"
-    ],
-    "image": null,
-    "github": "https://github.com/hilmanxz",
-    "demo": null
   }
 ]

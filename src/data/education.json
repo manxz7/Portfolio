@@ -1,14 +1,14 @@
 [
   {
     "institution": "Universiti Sains Islam Malaysia (USIM)",
-    "degree": "Bachelor Degree of Information Security and Assurance",
-    "achievement": "Second Upper Class Honours",
+    "degree": "Bachelor of Computer Science (Information Security and Assurance) with Honours",
+    "achievement": "Second Upper Class Honours · CGPA 3.63 · Dean's List (4 semesters)",
     "startDate": "Oct 2022",
     "endDate": "Oct 2026",
     "current": false,
     "logo": "/logos/images.png",
     "logoColor": "#1a3a8f",
-    "description": "",
+    "description": "Specialised in information security, including wireless and network security, digital and network forensics, and security frameworks. Final Year Project: Smart BIM (Malaysian Sign Language) Translator. Winner of the USIM Hack The Box Meetup (2026) and Top 8 in the USIM AturKreatif CTF (2024).",
     "tags": [
       "Cybersecurity",
       "Mobile Dev",

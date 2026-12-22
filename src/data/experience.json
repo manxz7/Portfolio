@@ -19,10 +19,13 @@
   {
     "company": "Media Smart Resources Sdn Bhd",
     "role": "Software Developer Intern",
-    "description": "",
+    "description": "Full-stack and mobile development internship, building a product verification platform, cross-platform apps and APIs, plus IT maintenance support for DOSM.",
     "highlights": [
-      "Full-Stack & Mobile App Development: Engineered responsive web and mobile applications using Laravel, PHP, React, Flutter, Kotlin, Swift and Python (FastAPI/Flask).",
-      "API & Database Architecture: Designed secure RESTful APIs, optimized database queries (PostgreSQL/MySQL), and managed containerized deployments via Docker"
+      "Developed a product verification platform using PaddleOCR, Vision LLMs and Named Entity Recognition (NER) against 348,000+ JAKIM certification records",
+      "Optimised database indexing and fuzzy matching, improving search performance by over 99%",
+      "Built cross-platform iOS and Android apps with Flutter, alongside responsive web apps using React and Python",
+      "Developed RESTful APIs and designed PostgreSQL/MySQL database schemas",
+      "Performed preventive and corrective maintenance and troubleshooting for DOSM workstations"
     ],
     "startDate": "Mar 2026",
     "endDate": "Aug 2026",

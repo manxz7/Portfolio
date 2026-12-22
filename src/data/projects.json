@@ -1,5 +1,23 @@
 [
   {
+    "title": "SOC-Triage-Engine-AI-Assisted-Malware-Behavior-Analyzer Public",
+    "description": "AI-assisted SOC triage: detection as code, MITRE ATT&CK, STIX 2.1. Validated on real attack telemetry.",
+    "category": "Cybersecurity Project",
+    "type": "security",
+    "tags": [
+      "Cybersecurity",
+      "SOC",
+      "MITRE ATT&CK",
+      "Python",
+      "FastAPI",
+      "AI / LLM"
+    ],
+    "image": "/projects/portfolio-cover.png",
+    "github": "https://github.com/manxz7/SOC-Triage-Engine-AI-Assisted-Malware-Behavior-Analyzer",
+    "demo": null,
+    "featured": true
+  },
+  {
     "title": "FundFlow — Web Application Security",
     "description": "Group project (2024) that built vulnerable and secured versions of a PHP/MySQL expense-tracking web app to demonstrate and remediate SQL injection, CSRF and broken access control. The secured version uses password hashing, secure session cookies, anti-CSRF tokens, prepared statements and role-based access control (RBAC).",
     "category": "Cybersecurity · Web Application Security",
@@ -17,24 +35,6 @@
     "github": null,
     "demo": null,
     "featured": false
-  },
-  {
-    "title": "SOC-Triage-Engine-AI-Assisted-Malware-Behavior-Analyzer Public",
-    "description": "AI-assisted SOC triage: detection as code, MITRE ATT&CK, STIX 2.1. Validated on real attack telemetry.",
-    "category": "Cybersecurity Project",
-    "type": "security",
-    "tags": [
-      "Cybersecurity",
-      "SOC",
-      "MITRE ATT&CK",
-      "Python",
-      "FastAPI",
-      "AI / LLM"
-    ],
-    "image": "/projects/portfolio-cover.png",
-    "github": "https://github.com/manxz7/SOC-Triage-Engine-AI-Assisted-Malware-Behavior-Analyzer",
-    "demo": null,
-    "featured": true
   },
   {
     "title": "Smart Bahasa Isyarat Malaysia Translator",

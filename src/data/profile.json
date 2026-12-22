@@ -1,13 +1,13 @@
 {
   "name": "Mohamad Hilman",
-  "role": "Cybersecurity Enthusiast & Software Developer",
+  "role": "Security Analyst · Penetration Tester · Developer",
   "tagline": "Build it. Break it. Secure it.",
-  "bio": "Cybersecurity enthusiast with a degree in Information Security from USIM. I work as a software developer building web and mobile apps — and I spend just as much time breaking them: pentesting, hunting threats and digging through logs, because the best way to secure a system is to understand how it fails.",
+  "bio": "Computer Science (Information Security & Assurance) graduate from USIM, currently a Junior Software Developer cum Security Analyst. I pentest and load-test internal web products with Burp Suite and Grafana k6, patch CVEs in production, and handle client incidents with clear reports. Outside work I build security labs (Wazuh SIEM, network IDS, malware sandbox, Active Directory) and play CTFs. Certified in CompTIA Security+, CAPen and CAP; currently pursuing CRTA, CCDA and AWS Solutions Architect Associate.",
   "availability": "Open to cybersecurity opportunities",
   "photo": "/profile.jpg",
   "resume": "/mohamad-hilman-bin-jamalullail-resume.pdf",
   "github": "https://github.com/manxz7",
   "linkedin": "https://linkedin.com/in/hilmanjamalullail",
   "email": "mohamadhilman1620@gmail.com",
-  "location": "Kuala Lumpur, Malaysia"
+  "location": "Putrajaya, Malaysia"
 }

@@ -38,25 +38,6 @@
     "featured": true
   },
   {
-    "title": "FundFlow — Web Application Security",
-    "description": "Group project (2024) that built vulnerable and secured versions of a PHP/MySQL expense-tracking web app to demonstrate and remediate SQL injection, CSRF and broken access control. The secured version uses password hashing, secure session cookies, anti-CSRF tokens, prepared statements and role-based access control (RBAC).",
-    "category": "Cybersecurity · Web Application Security",
-    "type": "security",
-    "tags": [
-      "PHP",
-      "MySQL",
-      "OWASP Top 10",
-      "SQL Injection",
-      "CSRF",
-      "RBAC",
-      "Secure Coding"
-    ],
-    "image": null,
-    "github": null,
-    "demo": null,
-    "featured": false
-  },
-  {
     "title": "SpoofSentry — DNS Spoofing & MITM Detection System",
     "description": "Real-time network intrusion detection tool that identifies DNS spoofing, ARP poisoning, ICMP redirect (MITM) attacks and TCP SYN scans through deep packet inspection with Scapy. Integrated instant Telegram alerts for faster incident response. Validated live in a VMware lab against bettercap and nmap.",
     "category": "Cybersecurity · Network Security",
@@ -72,6 +53,25 @@
     ],
     "image": "/projects/cover-1600x900-2.png",
     "github": "https://github.com/manxz7/Spoofsentry",
+    "demo": null,
+    "featured": false
+  },
+  {
+    "title": "FundFlow — Web Application Security",
+    "description": "Group project (2024) that built vulnerable and secured versions of a PHP/MySQL expense-tracking web app to demonstrate and remediate SQL injection, CSRF and broken access control. The secured version uses password hashing, secure session cookies, anti-CSRF tokens, prepared statements and role-based access control (RBAC).",
+    "category": "Cybersecurity · Web Application Security",
+    "type": "security",
+    "tags": [
+      "PHP",
+      "MySQL",
+      "OWASP Top 10",
+      "SQL Injection",
+      "CSRF",
+      "RBAC",
+      "Secure Coding"
+    ],
+    "image": null,
+    "github": null,
     "demo": null,
     "featured": false
   },

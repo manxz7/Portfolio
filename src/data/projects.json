@@ -18,25 +18,6 @@
     "featured": true
   },
   {
-    "title": "FundFlow — Web Application Security",
-    "description": "Group project (2024) that built vulnerable and secured versions of a PHP/MySQL expense-tracking web app to demonstrate and remediate SQL injection, CSRF and broken access control. The secured version uses password hashing, secure session cookies, anti-CSRF tokens, prepared statements and role-based access control (RBAC).",
-    "category": "Cybersecurity · Web Application Security",
-    "type": "security",
-    "tags": [
-      "PHP",
-      "MySQL",
-      "OWASP Top 10",
-      "SQL Injection",
-      "CSRF",
-      "RBAC",
-      "Secure Coding"
-    ],
-    "image": null,
-    "github": null,
-    "demo": null,
-    "featured": false
-  },
-  {
     "title": "Smart Bahasa Isyarat Malaysia Translator",
     "description": "Real-time Malaysian Sign Language translator: webcam hand signs to text & speech using MediaPipe, TensorFlow Lite (MLP + BiLSTM), Flask and React.",
     "category": "Machine Learning · Computer Vision",
@@ -55,6 +36,25 @@
     "github": "https://github.com/manxz7/Smart_Bahasa_Isyarat_Malaysia_FYP",
     "demo": null,
     "featured": true
+  },
+  {
+    "title": "FundFlow — Web Application Security",
+    "description": "Group project (2024) that built vulnerable and secured versions of a PHP/MySQL expense-tracking web app to demonstrate and remediate SQL injection, CSRF and broken access control. The secured version uses password hashing, secure session cookies, anti-CSRF tokens, prepared statements and role-based access control (RBAC).",
+    "category": "Cybersecurity · Web Application Security",
+    "type": "security",
+    "tags": [
+      "PHP",
+      "MySQL",
+      "OWASP Top 10",
+      "SQL Injection",
+      "CSRF",
+      "RBAC",
+      "Secure Coding"
+    ],
+    "image": null,
+    "github": null,
+    "demo": null,
+    "featured": false
   },
   {
     "title": "SpoofSentry — DNS Spoofing & MITM Detection System",

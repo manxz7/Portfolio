@@ -1,14 +1,17 @@
 [
   {
     "company": "Media Smart Resources Sdn Bhd",
-    "role": "Junior Software Developer",
+    "role": "Junior Software Developer cum Security Analyst",
     "startDate": "Sept 2026",
     "endDate": "Present",
     "current": true,
-    "description": "",
+    "description": "Security-focused developer role covering penetration testing and performance testing of the company's internal products, plus maintenance and incident handling for the Department of Statistics Malaysia (DOSM) websites.",
     "highlights": [
-      "Internal Pentesting & Security: Conducted internal penetration testing using Burp Suite (active and passive scanning) to identify, analyze, and patch application vulnerabilities.",
-      "Performance Testing & Monitoring: Executed load and stress testing using Apache JMeter and configured real-time performance monitoring dashboards with Grafana."
+      "Conduct penetration testing and vulnerability assessment of internal web applications and products using Burp Suite before production release",
+      "Run load and performance testing with Grafana k6 and Apache JMeter, and monitor system performance through Grafana dashboards",
+      "Upgraded PHP 8.1 to 8.3.36 across Docker-based production environments for DOSM to remediate known CVEs and end-of-life risks",
+      "Maintain DOSM's PHP-based websites and resolve client-reported tickets (slowness, server downtime, crashes), with an incident report for each issue",
+      "Support ongoing development and maintenance of the company's iOS and Android apps"
     ],
     "logo": "/logos/images-2.jpeg",
     "logoColor": null

@@ -368,6 +368,18 @@
       {
         "name": "ISO/IEC 27001:2022 (ISMS & Monitoring Controls)",
         "color": "#10b981"
+      },
+      {
+        "name": "Statement of Applicability (SoA)",
+        "color": "#10b981"
+      },
+      {
+        "name": "Risk Assessment & Control Mapping",
+        "color": "#10b981"
+      },
+      {
+        "name": "IAM & Role-Based Access Control",
+        "color": "#10b981"
       }
     ]
   }

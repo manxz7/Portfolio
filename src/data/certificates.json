@@ -1,5 +1,18 @@
 [
   {
+    "title": "Foundation Level Threat intelligence Analyst",
+    "issuer": "arcX",
+    "date": "Dec 2026",
+    "credentialId": "530eab7c6689ea870326a4d14bdfd36b3a612ddb",
+    "link": "https://arcx.io/verify-certificate?id=530eab7c6689ea870326a4d14bdfd36b3a612ddb&k=4bc0e4909fcf4f0cb3261e70c98ca538",
+    "image": "/certificates/screenshot-2026-12-22-115227.png",
+    "skills": [
+      "Cyber Threat Intelligence (CTI)",
+      "Threat Analysis",
+      "Intelligence Analysis"
+    ]
+  },
+  {
     "title": "API Security Fundamentals '25 (2 hours)",
     "issuer": "APIsec University",
     "date": "Dec 2026",
